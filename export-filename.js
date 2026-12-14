@@ -48,6 +48,5 @@
   window.addEventListener("focus", sync);
   window.addEventListener("storage", sync);
   label.append(title, select);
-  const exportButton = document.getElementById("exportBtn");
-  exportButton?.parentNode.insertBefore(label, exportButton);
+  document.getElementById("advancedControls")?.prepend(label);
 })();

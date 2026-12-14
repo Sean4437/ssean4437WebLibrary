@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
     <title>麗鄴工程電子白板</title>
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="prefetch" href="layout1.html" />
-    <link rel="prefetch" href="layout2.html" />
-    <link rel="prefetch" href="layout3.html" />
-    <link rel="prefetch" href="layout4.html" />
-    <link rel="prefetch" href="layout5.html" />
+    <link rel="prefetch" href="layout1.html?v=2.57" />
+    <link rel="prefetch" href="layout2.html?v=2.57" />
+    <link rel="prefetch" href="layout3.html?v=2.57" />
+    <link rel="prefetch" href="layout4.html?v=2.57" />
+    <link rel="prefetch" href="layout5.html?v=2.57" />
     <style>
       :root {
         font-family: "Noto Sans TC", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -198,18 +198,18 @@
       </header>
 
       <div class="layout-switcher" role="tablist" aria-label="版面切換">
-        <button class="layout-tab is-active" type="button" role="tab" aria-selected="true" data-layout-target="layout4.html">布局1</button>
-        <button class="layout-tab" type="button" role="tab" aria-selected="false" data-layout-target="layout2.html">布局2</button>
-        <button class="layout-tab" type="button" role="tab" aria-selected="false" data-layout-target="layout3.html">布局3</button>
-        <button class="layout-tab" type="button" role="tab" aria-selected="false" data-layout-target="layout1.html">布局4</button>
-        <button class="layout-tab" type="button" role="tab" aria-selected="false" data-layout-target="layout5.html">布局5</button>
+        <button class="layout-tab is-active" type="button" role="tab" aria-selected="true" data-layout-target="layout4.html?v=2.57">布局1</button>
+        <button class="layout-tab" type="button" role="tab" aria-selected="false" data-layout-target="layout2.html?v=2.57">布局2</button>
+        <button class="layout-tab" type="button" role="tab" aria-selected="false" data-layout-target="layout3.html?v=2.57">布局3</button>
+        <button class="layout-tab" type="button" role="tab" aria-selected="false" data-layout-target="layout1.html?v=2.57">布局4</button>
+        <button class="layout-tab" type="button" role="tab" aria-selected="false" data-layout-target="layout5.html?v=2.57">布局5</button>
       </div>
 
       <div class="frame-wrapper" id="frameWrapper">
         <iframe
           id="layoutFrame"
           class="layout-frame"
-          src="layout4.html"
+          src="layout4.html?v=2.57"
           title="白板工具 iframe"
           loading="lazy"
           sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
@@ -224,7 +224,7 @@
       </div>
     </main>
 
-    <script src="version.js"></script>
+    <script src="version.js?v=2.57"></script>
     <script>
       const appVersion = window.WHITEBOARD_VERSION || 'v2.55';
       const appVersionEl = document.getElementById('appVersion');
@@ -236,7 +236,7 @@
       const frame = document.getElementById('layoutFrame');
       const frameOverlay = document.getElementById('frameOverlay');
       const storageKey = 'whiteboard-preferred-layout';
-      const DEFAULT_LAYOUT = 'layout4.html';
+      const DEFAULT_LAYOUT = 'layout4.html?v=2.57';
       const availableLayouts = new Map(Array.from(tabs, (tab) => [tab.dataset.layoutTarget, tab]));
       const toVersionedLayoutUrl = (target) => {
         const separator = target.includes('?') ? '&' : '?';
