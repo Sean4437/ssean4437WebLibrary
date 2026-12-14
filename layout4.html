@@ -466,6 +466,7 @@
       <input type="file" accept="image/*" class="hidden-input" id="uploadInput" />
     </div>
 
+    <script src="export-filename.js?v=2.56"></script>
     <script src="vendor/piexif.min.js"></script>
     <script src="vendor/html2canvas.min.js"></script>
     
@@ -1909,7 +1910,7 @@ ${placemarks}
         const isPortrait = output.height >= output.width;
         const timestamp = new Date().toISOString().replace(/[T:]/g, "-").split(".")[0];
         const baseName = sanitizeFileBaseName(options.filenameBase || "whiteboard", "whiteboard");
-        const filename = `${baseName}_${timestamp}${isPortrait ? "_portrait" : "_landscape"}.jpg`;
+        const filename = window.whiteboardExportFilename(`${baseName}_${timestamp}${isPortrait ? "_portrait" : "_landscape"}.jpg`, options.batchIndex);
         return { blob, filename };
       };
 
@@ -3112,7 +3113,7 @@ ${placemarks}
           const blob = dataUrlToBlob(dataUrl);
           const timestamp = new Date().toISOString().replace(/[T:]/g, "-").split(".")[0];
           const baseName = sanitizeFileBaseName(options.filenameBase || "whiteboard", "whiteboard");
-          const filename = `${baseName}_${timestamp}${isPortrait ? "_portrait" : "_landscape"}.jpg`;
+          const filename = window.whiteboardExportFilename(`${baseName}_${timestamp}${isPortrait ? "_portrait" : "_landscape"}.jpg`, options.batchIndex);
           return { blob, filename };
         } finally {
           toggleExportAppearance(false);
@@ -3176,6 +3177,7 @@ ${placemarks}
             await new Promise((resolve) => setTimeout(resolve, 0));
             const { blob, filename } = await renderExportBlob({
               filenameBase: `whiteboard_${String(i + 1).padStart(2, "0")}_${item.baseName}`,
+              batchIndex: i + 1,
             });
             downloadBlob(blob, filename);
             await new Promise((resolve) => setTimeout(resolve, 120));

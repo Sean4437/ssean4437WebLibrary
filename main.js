@@ -1277,7 +1277,7 @@
           }
           const blob = dataUrlToBlob(dataUrl);
           const timestamp = new Date().toISOString().replace(/[T:]/g, "-").split(".")[0];
-          const filename = `whiteboard_${timestamp}${isPortrait ? "_portrait" : "_landscape"}.jpg`;
+          const filename = window.whiteboardExportFilename(`whiteboard_${timestamp}${isPortrait ? "_portrait" : "_landscape"}.jpg`);
           await handleShareOrDownload(blob, filename, { skipShare: shouldForceDownloadForExif });
         } catch (error) {
           console.error(error);
