@@ -26,8 +26,7 @@
   };
 
   const label = document.createElement("label");
-  label.className = "panel-control";
-  label.style.margin = "12px 0";
+  label.className = "panel-control export-filename-control";
   const title = document.createElement("span");
   title.textContent = "匯出檔名";
   const select = document.createElement("select");

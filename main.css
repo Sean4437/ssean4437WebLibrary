@@ -626,3 +626,60 @@
       .hidden-input {
         display: none !important;
       }
+
+/* Advanced settings keep labels readable and controls within their grid cells. */
+.advanced-controls {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: start;
+  gap: 1rem 1.25rem;
+  padding-top: 1rem;
+}
+.advanced-controls > .panel-control {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.advanced-controls > .panel-control > span:first-child {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.advanced-controls input[type="range"] {
+  min-width: 60px;
+  width: 0;
+}
+.advanced-controls .history-actions {
+  flex-wrap: wrap;
+}
+.advanced-controls .history-actions button {
+  white-space: nowrap;
+  padding: 0.6rem 0.9rem;
+}
+.advanced-controls .export-filename-control {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 360px);
+  justify-content: start;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+.export-filename-control select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  color-scheme: dark;
+  font: inherit;
+  cursor: pointer;
+}
+.export-filename-control select:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .advanced-controls .export-filename-control {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
